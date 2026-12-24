@@ -1,3 +1,6 @@
 # 행동모임 문화 아카이브
 
-영화·음악 작품 목록 사이트. 대화 원문은 포함하지 않습니다.
+- 전체: https://okhyun304-dot.github.io/haengdong-culture/
+- 영화: https://okhyun304-dot.github.io/haengdong-culture/movie/
+- 음악: https://okhyun304-dot.github.io/haengdong-culture/music/
+- 게임: https://okhyun304-dot.github.io/haengdong-culture/game/
