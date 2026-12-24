@@ -6,7 +6,7 @@ var SITE=location.href.replace(/[#?].*$/,'').replace(/(movie|music|game)\/(index
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
 function norm(s){return String(s||'').toLowerCase().replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3]/g,'');}
 var cache={};
-function load(n){if(cache[n])return cache[n];cache[n]=fetch(BASE+'data/'+n+'.json?v=5').then(function(r){if(!r.ok)throw new Error(n);return r.json();});return cache[n];}
+function load(n){if(cache[n])return cache[n];cache[n]=fetch(BASE+'data/'+n+'.json?v=6').then(function(r){if(!r.ok)throw new Error(n);return r.json();});return cache[n];}
 function $(id){return document.getElementById(id);}
 function fmt(d){return d?String(d).replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1.$2.$3'):'';}
 function yt(v){return 'https://www.youtube.com/watch?v='+encodeURIComponent(v);}
@@ -142,7 +142,10 @@ function music(){
       t._n=norm([t.t,t.ch,b.name,t.songs.map(function(s){return s.t+' '+s.a}).join(' ')].join(' '));flat.push(t);});});
     var sh=d.shared||[],kby={};sh.forEach(function(x,i){x._i=i;kby[x.k]=x;x._n=norm(x.t+' '+x.a+' '+x.tags.join(' '));});
     var arc={};notes.forEach(function(n){n._n=norm(n.text+' '+n.ar.join(' ')+' '+n.al.join(' ')+' '+n.songs.map(function(s){return s.t+' '+s.a}).join(' '));n.ar.forEach(function(a){arc[a]=(arc[a]||0)+1;});});
-    var arList=Object.keys(arc).filter(function(a){return arc[a]>=3;}).sort(function(a,b){return arc[b]-arc[a]||a.localeCompare(b,'ko');});
+    var arList=Object.keys(arc).filter(function(a){return arc[a]>=2;}).sort(function(a,b){return arc[b]-arc[a]||a.localeCompare(b,'ko');});
+    var AL=d.alias||{};function canon(a){return AL[(a||'').toLowerCase()]||a;}
+    // 행동힙합 꼭지를 가수별로: 꼭지에 실린 곡의 가수를 대표 이름으로 맞춰 둔다
+    flat.forEach(function(t){t._ar=t.songs.map(function(s){return canon(s.a);});});
     notes.sort(function(a,b){return b.d.localeCompare(a.d)||b.id-a.id;});
     var withNote=sh.filter(function(x){return x.nt.length}).length;
     var st={v:'notes',b:d.books[0].vol,q:'',f:'',s:'last',ar:''};
@@ -153,9 +156,13 @@ function music(){
     function noteMeta(n){return '<div class="badges">'+n.ar.map(function(a){return '<span class="b p">'+esc(a)+'</span>';}).join('')+n.al.map(function(a){return '<span class="b g">앨범 &lt;'+esc(a)+'&gt;</span>';}).join('')+'</div>';}
     function notesView(nq){
       var L=notes.filter(function(n){return (!nq||n._n.indexOf(nq)>=0)&&(!st.ar||n.ar.indexOf(st.ar)>=0);});
-      $('res').innerHTML='<p class="count">대장님이 곡을 올리며 쓴 해설, 추천 이유, 음악에 대한 관점입니다. 음악방과 다른 방에서 대장님이 쓴 글만 원문 그대로 모았고, 가사를 옮겨 적은 글과 개인적인 내용은 뺐습니다.</p>'+
-        '<div class="bar" id="arb"><button class="chip'+(st.ar?'':' on')+'" data-a="">전체 '+notes.length+'</button>'+arList.map(function(a){return '<button class="chip'+(st.ar===a?' on':'')+'" data-a="'+esc(a)+'">'+esc(a)+' '+arc[a]+'</button>';}).join('')+'</div>'+
-        '<div class="count">'+L.length+'편</div><div id="sl"></div>';
+      $('res').innerHTML='<p class="count">대장님이 곡을 올리며 쓴 해설, 추천 이유, 음악에 대한 관점입니다. 음악방과 다른 방에서 대장님이 쓴 글만 원문 그대로 모았습니다. 멤버 글·가사·외부 인용·개인적인 내용과, 행동힙합 책에 이미 실린 글은 뺐습니다.</p>'+
+        '<div class="bar one" id="arb"><select id="ars"><option value="">가수별 보기 (전체 '+notes.length+'편)</option>'+arList.map(function(a){return '<option value="'+esc(a)+'"'+(st.ar===a?' selected':'')+'>'+esc(a)+' ('+arc[a]+')</option>';}).join('')+'</select>'+
+        arList.slice(0,8).map(function(a){return '<button class="chip'+(st.ar===a?' on':'')+'" data-a="'+esc(a)+'">'+esc(a)+'</button>';}).join('')+(st.ar?'<button class="chip" data-a="">✕ 전체</button>':'')+'</div>';
+      var hh=st.ar?flat.filter(function(t){return t._ar.indexOf(st.ar)>=0;}):[];
+      if(hh.length)$('res').innerHTML+='<div class="blk"><h2 style="font-size:15px">행동힙합에 실린 '+esc(st.ar)+' 글 '+hh.length+'꼭지</h2><div class="rows">'+hh.map(function(t){return trackRow(t).replace('</button>','<div class="m">'+esc(t._b.name)+'</div></button>');}).join('')+'</div></div>';
+      $('res').innerHTML+='<div class="count">'+L.length+'편</div><div id="sl"></div>';
+      $('ars').onchange=function(e){st.ar=e.target.value;draw();};
       $('arb').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){st.ar=b.getAttribute('data-a');draw();};});
       pager(L,40,function(s){return s.length?s.map(function(n){
         return '<div class="note"><div class="nd">'+fmt(n.d)+(n.songs.length?'':' · 음악 이야기')+'</div>'+(n.songs.length?'<div class="songs">'+songLinks(n.songs)+'</div>':'')+
