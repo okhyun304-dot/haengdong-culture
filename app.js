@@ -6,7 +6,7 @@ var SITE=location.href.replace(/[#?].*$/,'').replace(/(movie|music|game)\/(index
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
 function norm(s){return String(s||'').toLowerCase().replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3]/g,'');}
 var cache={};
-function load(n){if(cache[n])return cache[n];cache[n]=fetch(BASE+'data/'+n+'.json').then(function(r){if(!r.ok)throw new Error(n);return r.json();});return cache[n];}
+function load(n){if(cache[n])return cache[n];cache[n]=fetch(BASE+'data/'+n+'.json?v=3').then(function(r){if(!r.ok)throw new Error(n);return r.json();});return cache[n];}
 function $(id){return document.getElementById(id);}
 function fmt(d){return d?String(d).replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1.$2.$3'):'';}
 function yt(v){return 'https://www.youtube.com/watch?v='+encodeURIComponent(v);}
