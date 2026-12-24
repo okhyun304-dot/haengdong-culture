@@ -6,7 +6,7 @@ var SITE=location.href.replace(/[#?].*$/,'').replace(/(movie|music|game)\/(index
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
 function norm(s){return String(s||'').toLowerCase().replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3]/g,'');}
 var cache={};
-function load(n){if(cache[n])return cache[n];cache[n]=fetch(BASE+'data/'+n+'.json?v=3').then(function(r){if(!r.ok)throw new Error(n);return r.json();});return cache[n];}
+function load(n){if(cache[n])return cache[n];cache[n]=fetch(BASE+'data/'+n+'.json?v=5').then(function(r){if(!r.ok)throw new Error(n);return r.json();});return cache[n];}
 function $(id){return document.getElementById(id);}
 function fmt(d){return d?String(d).replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1.$2.$3'):'';}
 function yt(v){return 'https://www.youtube.com/watch?v='+encodeURIComponent(v);}
@@ -42,7 +42,7 @@ function home(){
     var mv=r[0],mu=r[1],gm=r[2];var tracks=0,songs=0;mu.books.forEach(function(b){tracks+=b.tracks.length;b.tracks.forEach(function(t){songs+=t.songs.length;});});var shn=(mu.shared||[]).length;
     APP.innerHTML='<section class="hero"><h1>행동모임 문화 아카이브</h1><p>모임에서 공부하고, 추천하고, 감상한 영화·음악·게임을 작품별로 찾아봅니다.</p></section><div class="big">'+
       card('movie','🎬','행동영화',mv.length+'편','BMW 지정작 '+mv.filter(function(x){return x.bmw.length}).length+'편 · 모임 감상작 · 대장님 말씀 · 강의')+
-      card('music','🎧','행동음악','음악방 공유곡 '+shn+' · 행동힙합 '+mu.books.length+'권 '+songs+'곡','음악방에서 함께 들은 곡, 행동힙합에 실린 글과 곡')+
+      card('music','🎧','행동음악','음악방 공유곡 '+shn+' · 행동힙합 '+mu.books.length+'권 '+songs+'곡','대장님 음악 코멘터리, 음악방에서 함께 들은 곡, 행동힙합에 실린 글과 곡')+
       card('game','🎮','행동게임',gm.length+'개 게임 · 강의록 꼭지','게임 정보와 행동게임 강의록 전문')+'</div>'+
       '<div class="foot">작품 정보는 행동모임 오피스·BMW 라이브러리·행동힙합·행동게임에 정리된 자료를 한곳에 모은 것입니다.</div>';
   });
@@ -135,30 +135,49 @@ function game(){
 
 /* ================= 음악 ================= */
 function music(){
-  load('music').then(function(d){
+  Promise.all([load('music'),load('notes')]).then(function(rr){
+    var d=rr[0],notes=rr[1],nby={};notes.forEach(function(n){nby[n.id]=n;});
     var tr={},flat=[];
     d.books.forEach(function(b){b.tracks.forEach(function(t){var id='t'+b.vol+'-'+t.no;t._id=id;t._b=b;tr[id]=t;
       t._n=norm([t.t,t.ch,b.name,t.songs.map(function(s){return s.t+' '+s.a}).join(' ')].join(' '));flat.push(t);});});
-    var sh=d.shared||[];sh.forEach(function(x){x._n=norm(x.t+' '+x.a+' '+x.tags.join(' '));});
-    var st={v:'shared',b:d.books[0].vol,q:'',f:'',s:'last'};
-    APP.innerHTML='<div class="ph"><h1>🎧 행동음악</h1><p>음악방에서 함께 들은 곡 '+sh.length+'곡, 행동힙합 '+d.books.length+'권에 실린 글과 곡</p></div>'+
-      '<div class="search"><input id="q" type="search" placeholder="곡명·가수로 찾기" autocomplete="off"></div>'+
-      '<div class="bar" id="tabs"><button class="chip on" data-v="shared">음악방에서 공유한 곡 '+sh.length+'</button><button class="chip" data-v="book">행동힙합 '+d.books.length+'권</button><button class="chip" data-v="tags">음악방에서 다룬 가수·주제 '+d.tags.length+'</button></div><div id="res"></div>';
+    var sh=d.shared||[],kby={};sh.forEach(function(x,i){x._i=i;kby[x.k]=x;x._n=norm(x.t+' '+x.a+' '+x.tags.join(' '));});
+    var arc={};notes.forEach(function(n){n._n=norm(n.text+' '+n.ar.join(' ')+' '+n.al.join(' ')+' '+n.songs.map(function(s){return s.t+' '+s.a}).join(' '));n.ar.forEach(function(a){arc[a]=(arc[a]||0)+1;});});
+    var arList=Object.keys(arc).filter(function(a){return arc[a]>=3;}).sort(function(a,b){return arc[b]-arc[a]||a.localeCompare(b,'ko');});
+    notes.sort(function(a,b){return b.d.localeCompare(a.d)||b.id-a.id;});
+    var withNote=sh.filter(function(x){return x.nt.length}).length;
+    var st={v:'notes',b:d.books[0].vol,q:'',f:'',s:'last',ar:''};
+    APP.innerHTML='<div class="ph"><h1>🎧 행동음악</h1><p>대장님 음악 코멘터리 '+notes.length+'편, 음악방에서 함께 들은 곡 '+sh.length+'곡, 행동힙합 '+d.books.length+'권</p></div>'+
+      '<div class="search"><input id="q" type="search" placeholder="곡명·가수·코멘터리 내용으로 찾기" autocomplete="off"></div>'+
+      '<div class="bar" id="tabs"><button class="chip on" data-v="notes">대장님 코멘터리 '+notes.length+'</button><button class="chip" data-v="shared">음악방에서 공유한 곡 '+sh.length+'</button><button class="chip" data-v="book">행동힙합 '+d.books.length+'권</button><button class="chip" data-v="tags">음악방에서 다룬 가수·주제 '+d.tags.length+'</button></div><div id="res"></div>';
+    function songLinks(list){return list.map(function(x){if(typeof x==='string')x=kby[x];return x?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">▶ <span>'+esc(x.t)+(x.a?' <small>'+esc(x.a)+'</small>':'')+'</span></a>':'';}).join('');}
+    function noteMeta(n){return '<div class="badges">'+n.ar.map(function(a){return '<span class="b p">'+esc(a)+'</span>';}).join('')+n.al.map(function(a){return '<span class="b g">앨범 &lt;'+esc(a)+'&gt;</span>';}).join('')+'</div>';}
+    function notesView(nq){
+      var L=notes.filter(function(n){return (!nq||n._n.indexOf(nq)>=0)&&(!st.ar||n.ar.indexOf(st.ar)>=0);});
+      $('res').innerHTML='<p class="count">대장님이 곡을 올리며 쓴 해설, 추천 이유, 음악에 대한 관점입니다. 음악방과 다른 방에서 대장님이 쓴 글만 원문 그대로 모았고, 가사를 옮겨 적은 글과 개인적인 내용은 뺐습니다.</p>'+
+        '<div class="bar" id="arb"><button class="chip'+(st.ar?'':' on')+'" data-a="">전체 '+notes.length+'</button>'+arList.map(function(a){return '<button class="chip'+(st.ar===a?' on':'')+'" data-a="'+esc(a)+'">'+esc(a)+' '+arc[a]+'</button>';}).join('')+'</div>'+
+        '<div class="count">'+L.length+'편</div><div id="sl"></div>';
+      $('arb').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){st.ar=b.getAttribute('data-a');draw();};});
+      pager(L,40,function(s){return s.length?s.map(function(n){
+        return '<div class="note"><div class="nd">'+fmt(n.d)+(n.songs.length?'':' · 음악 이야기')+'</div>'+(n.songs.length?'<div class="songs">'+songLinks(n.songs)+'</div>':'')+
+          '<div class="tx">'+esc(n.text.length>420?n.text.slice(0,420)+'…':n.text)+'</div>'+(n.text.length>420?'<button class="x2" data-open="n'+n.id+'">전체 읽기</button>':'')+noteMeta(n)+'</div>';}).join(''):'<div class="empty">찾는 코멘터리가 없습니다.</div>';},$('sl'),40);
+    }
     APP.querySelectorAll('#tabs .chip').forEach(function(b){b.onclick=function(){st.v=b.getAttribute('data-v');st.q='';$('q').value='';APP.querySelectorAll('#tabs .chip').forEach(function(x){x.classList.toggle('on',x===b)});draw();};});
     function sharedView(nq){
-      var L=sh.filter(function(x){return (!nq||x._n.indexOf(nq)>=0)&&(!st.f||(st.f==='boss'?x.boss:x.n>=2));});
+      var L=sh.filter(function(x){return (!nq||x._n.indexOf(nq)>=0)&&(!st.f||(st.f==='boss'?x.boss:st.f==='note'?x.nt.length:x.n>=2));});
       L.sort(function(a,b){return st.s==='n'?(b.n-a.n||b.last.localeCompare(a.last)):st.s==='name'?a.t.localeCompare(b.t,'ko'):b.last.localeCompare(a.last);});
-      $('res').innerHTML='<div class="bar" id="sf"><button class="chip'+(st.f?'':' on')+'" data-f="">전체</button><button class="chip'+(st.f==='boss'?' on':'')+'" data-f="boss">대장님이 공유한 곡 '+sh.filter(function(x){return x.boss}).length+'</button><button class="chip'+(st.f==='many'?' on':'')+'" data-f="many">두 번 이상 공유된 곡 '+sh.filter(function(x){return x.n>=2}).length+'</button>'+
+      $('res').innerHTML='<div class="bar" id="sf"><button class="chip'+(st.f?'':' on')+'" data-f="">전체</button><button class="chip'+(st.f==='note'?' on':'')+'" data-f="note">대장님 코멘터리 있는 곡 '+withNote+'</button><button class="chip'+(st.f==='boss'?' on':'')+'" data-f="boss">대장님이 공유한 곡 '+sh.filter(function(x){return x.boss}).length+'</button><button class="chip'+(st.f==='many'?' on':'')+'" data-f="many">두 번 이상 공유된 곡 '+sh.filter(function(x){return x.n>=2}).length+'</button>'+
         '<select id="so"><option value="last">최근 공유순</option><option value="n">많이 공유된 순</option><option value="name">가나다순</option></select></div><div class="count">'+L.length+'곡</div><div id="sl"></div>';
       $('so').value=st.s;$('so').onchange=function(e){st.s=e.target.value;draw();};
       $('sf').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){st.f=b.getAttribute('data-f');draw();};});
       pager(L,80,function(s){return s.length?'<div class="rows">'+s.map(function(x){
-        return '<a class="row" href="'+esc(x.u)+'" target="_blank" rel="noopener"><div class="t">▶ '+esc(x.t)+'</div><div class="m">'+esc([x.a,x.src,(x.first===x.last?fmt(x.first):fmt(x.first)+' ~ '+fmt(x.last))].filter(Boolean).join(' · '))+'</div>'+
-          '<div class="badges">'+(x.boss?'<span class="b y">대장님 공유</span>':'')+(x.n>=2?'<span class="b g">'+x.n+'번 공유</span>':'')+x.tags.map(function(t){return '<span class="b">#'+esc(t)+'</span>';}).join('')+'</div></a>';}).join('')+'</div>':'<div class="empty">찾는 곡이 없습니다.</div>';},$('sl'),80);
+        var inner='<div class="t">▶ '+esc(x.t)+'</div><div class="m">'+esc([x.a,x.src,(x.first===x.last?fmt(x.first):fmt(x.first)+' ~ '+fmt(x.last))].filter(Boolean).join(' · '))+'</div>'+
+          '<div class="badges">'+(x.nt.length?'<span class="b p">대장님 코멘터리</span>':'')+(x.boss?'<span class="b y">대장님 공유</span>':'')+(x.n>=2?'<span class="b g">'+x.n+'번 공유</span>':'')+x.tags.map(function(t){return '<span class="b">#'+esc(t)+'</span>';}).join('')+'</div>';
+        return x.nt.length?'<button class="row" data-open="s'+x._i+'">'+inner+'</button>':'<a class="row" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+inner+'</a>';}).join('')+'</div>':'<div class="empty">찾는 곡이 없습니다.</div>';},$('sl'),80);
     }
     function trackRow(t){return '<button class="row" data-open="'+t._id+'"><div class="t">'+esc(t.t)+'</div><div class="m">'+esc(t.songs.map(function(s){return (s.a?s.a+' — ':'')+s.t}).join(' / '))+'</div></button>';}
     function draw(){
       var nq=norm(st.q);
+      if(st.v==='notes'){notesView(nq);return;}
       if(st.v==='shared'){sharedView(nq);return;}
       if(nq){var L=flat.filter(function(t){return t._n.indexOf(nq)>=0;});
         $('res').innerHTML='<div class="count">'+L.length+'꼭지</div>'+(L.length?'<div class="rows">'+L.map(function(t){return trackRow(t).replace('</button>','<div class="m">'+esc(t._b.name)+'</div></button>');}).join('')+'</div>':'<div class="empty">찾는 곡이 없습니다.</div>');return;}
@@ -171,7 +190,14 @@ function music(){
       $('res').querySelectorAll('.book').forEach(function(x){x.onclick=function(){st.b=x.getAttribute('data-b');draw();};});
     }
     $('q').oninput=function(e){st.q=e.target.value;draw();};draw();
-    opener=function(id){var t=tr[id];if(!t)return closeModal();
+    opener=function(id){
+      if(id.charAt(0)==='n'){var n=nby[+id.slice(1)];if(!n)return closeModal();
+        openModal('<div class="kicker">대장님 코멘터리 · '+fmt(n.d)+'</div>'+(n.songs.length?'<div class="blk songs">'+songLinks(n.songs)+'</div>':'')+'<div class="reader">'+esc(n.text)+'</div>'+noteMeta(n));return;}
+      if(id.charAt(0)==='s'){var x=sh[+id.slice(1)];if(!x)return closeModal();
+        openModal('<div class="kicker">음악방에서 공유한 곡</div><h1 style="font-size:22px;margin:4px 40px 0 0">'+esc(x.t)+'</h1><div class="meta" style="color:var(--grey);font-size:14px">'+esc([x.a,(x.first===x.last?fmt(x.first):fmt(x.first)+' ~ '+fmt(x.last)),x.n+'번 공유'].filter(Boolean).join(' · '))+'</div>'+
+          '<div class="blk songs">'+songLinks([x.k])+'</div>'+x.nt.map(function(i){var n=nby[i];if(!n)return '';var others=n.songs.filter(function(s){return s.k!==x.k;});
+            return '<div class="blk"><h2>대장님 코멘터리 · '+fmt(n.d)+'</h2>'+(others.length?'<div class="songs" style="margin-bottom:8px">'+songLinks(others)+'</div>':'')+'<div class="reader" style="margin-top:6px">'+esc(n.text)+'</div></div>';}).join(''));return;}
+      var t=tr[id];if(!t)return closeModal();
       openModal('<div class="kicker">'+esc(t._b.name)+(t.ch?' · '+esc(t.ch):'')+'</div><h1 style="font-size:23px;margin:4px 40px 0 0">'+esc(t.t)+'</h1>'+(t.date?'<div class="meta" style="color:var(--grey);font-size:14px">'+fmt(t.date)+'</div>':'')+
         (t.songs.length?'<div class="blk songs"><h2>이 글에 실린 곡</h2>'+t.songs.map(function(s){return '<a href="'+esc(yt(s.v))+'" target="_blank" rel="noopener">▶ <span>'+esc(s.t)+(s.a?' <small>'+esc(s.a)+'</small>':'')+'</span></a>';}).join('')+'</div>':'')+
         '<div class="reader">'+esc(t.text)+'</div>');};

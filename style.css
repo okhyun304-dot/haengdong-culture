@@ -94,5 +94,10 @@ h3.part{font-size:15px;color:var(--accent);margin:22px 0 8px}
 .songs a{display:flex;gap:8px;align-items:center;padding:9px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);margin-bottom:6px}
 .songs a:hover{border-color:var(--accent)}
 .songs small{color:var(--grey)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.note .nd{color:var(--accent);font-size:13px;font-weight:700;margin-bottom:6px}
+.note .songs{margin-bottom:8px}
+.note .tx{white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.75}
+.note .x2{margin-top:8px;background:none;border:0;color:var(--blue);padding:0;font-size:14px}
 .foot{margin-top:50px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:560px){.hero h1{font-size:25px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}.tile .t{font-size:13.5px}.dhead{flex-direction:column}.dhead .pic{width:130px}.sheet{padding:18px 16px 26px}}
