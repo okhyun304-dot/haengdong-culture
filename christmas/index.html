@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="크리스마스 간담회">
 <meta property="og:description" content="DJ 행동주의자, DJ 브레익스루. 그날 밤 함께 들은 61곡을 순서대로 이어 듣습니다.">
-<meta property="og:image" content="https://okhyun304-dot.github.io/haengdong-culture/christmas/og.png?v=5">
+<meta property="og:image" content="https://okhyun304-dot.github.io/haengdong-culture/christmas/og.png?v=8">
 <meta property="og:url" content="https://okhyun304-dot.github.io/haengdong-culture/christmas/">
 <meta property="og:type" content="website">
 <title>크리스마스 간담회</title>
@@ -70,11 +70,11 @@ body.home:not(.live) #bar{transform:translateY(110%);visibility:hidden}
 .btns .play{background:var(--now);color:#10201a}
 .btns .play:hover{background:var(--now);filter:brightness(1.1)}
 .time{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
-.seek{position:absolute;left:0;right:0;top:-9px;width:100%;margin:0;height:18px;appearance:none;background:none;cursor:pointer;--p:0%}
-.seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--now) var(--p),var(--line) var(--p))}
-.seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--now);margin-top:-5.5px}
-.seek::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--now) var(--p),var(--line) var(--p))}
-.seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--now)}
+.seek{position:absolute;left:0;right:0;top:-16px;width:100%;margin:0;height:32px;touch-action:none;appearance:none;background:none;cursor:pointer;--p:0%}
+.seek::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--now) var(--p),var(--line) var(--p))}
+.seek::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--now);margin-top:-6.5px}
+.seek::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--now) var(--p),var(--line) var(--p))}
+.seek::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--now)}
 /* 홈에서는 영상이 막대 안 그림 자리로 내려온다 */
 body.home .app{display:block;padding:0;height:0}
 body.home>.band,body.home .head,body.home .list,body.home .info,body.home .notes,body.home #more{display:none!important}
@@ -222,8 +222,8 @@ body.playing:not(.s) .lp.b i,body.playing.s .lp.s i{animation-play-state:running
    <button class="i play" id="play" aria-label="재생"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path id="pi" d="M7 4v16l13-8z"/></svg></button>
    <button class="i" id="next" aria-label="다음 곡"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
   </div><span class="time" id="time">0:00</span></div></div>
-<script src="data.js?v=5"></script>
-<script src="player.js?v=5"></script>
+<script src="data.js?v=8"></script>
+<script src="player.js?v=8"></script>
 <script>
 (function(){var c=document.getElementById('snow'),x=c.getContext('2d'),f=[],w,h;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 function size(){w=c.width=c.clientWidth;h=c.height=c.clientHeight;}
