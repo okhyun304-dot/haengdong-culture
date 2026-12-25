@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="크리스마스 간담회">
 <meta property="og:description" content="DJ 행동주의자, DJ 브레익스루. 그날 밤 함께 들은 61곡을 순서대로 이어 듣습니다.">
-<meta property="og:image" content="https://okhyun304-dot.github.io/haengdong-culture/christmas/og.png">
+<meta property="og:image" content="https://okhyun304-dot.github.io/haengdong-culture/christmas/og.png?v=5">
 <meta property="og:url" content="https://okhyun304-dot.github.io/haengdong-culture/christmas/">
 <meta property="og:type" content="website">
 <title>크리스마스 간담회</title>
@@ -22,35 +22,30 @@ body.s{--now:var(--s)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--now);outline-offset:2px}
 [hidden]{display:none!important}
-.app{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px}
-.head{grid-column:1/-1;padding:36px 0 22px}
-h1{margin:0;font-size:34px;line-height:1.2;letter-spacing:-.02em;font-weight:800}
-.head p{margin:8px 0 0;color:var(--sub);max-width:60ch}
-.booth{position:sticky;top:0;align-self:start;max-height:100vh;display:flex;flex-direction:column;padding:16px 0}
-.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;flex:none}
+.app{max-width:1240px;margin:0 auto;padding:0 24px 130px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px;position:relative}
+/* 듣기 화면 머리: 홈 표지와 같은 빨간 바탕, 같은 글꼴, 같은 LP */
+.band{position:absolute;top:0;left:0;right:0;height:300px;background:var(--red);overflow:hidden}
+.band .mini{position:absolute;top:-34px;right:max(-30px,calc(50% - 620px));width:330px}
+.head{grid-column:1/-1;padding:26px 0 24px;position:relative;display:flex;align-items:center;gap:14px}
+.head a{color:#fff3dc;text-decoration:none;display:flex;align-items:center;gap:12px;font:400 34px/1.1 "Gasoek One",sans-serif}
+.head a svg{flex:none}
+.np{position:sticky;top:0;align-self:start;max-height:calc(100vh - 104px);display:flex;flex-direction:column;padding:12px 0 0;min-width:0}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 14px 34px #0007}
 .deck{position:absolute;inset:0;transition:opacity .4s;opacity:0;pointer-events:none}
 .deck.on{opacity:1;pointer-events:auto;z-index:1}
 .deck iframe,.deck>div{position:absolute;inset:0;width:100%;height:100%;border:0}
-.start{position:absolute;inset:0;z-index:3;width:100%;display:grid;place-content:center;justify-items:center;gap:12px;background:#0009 center/cover;background-blend-mode:multiply;background-color:#5d6b60}
-.start span{width:76px;height:76px;border-radius:50%;background:var(--b);color:#10201a;display:grid;place-content:center}
+.start{position:absolute;inset:0;z-index:3;width:100%;display:grid;place-content:center;justify-items:center;gap:12px;background:#5d6b60 center/cover;background-blend-mode:multiply}
+.start span{width:76px;height:76px;border-radius:50%;background:#fff3dc;color:#7c101c;display:grid;place-content:center}
 .start b{font-size:18px;text-shadow:0 1px 8px #000}
-.ctl{flex:none;padding:14px 0 12px;border-bottom:1px solid var(--line)}
-.ttl{display:flex;gap:14px;align-items:baseline;justify-content:space-between}
-.ttl h2{margin:0;font-size:21px;line-height:1.35;font-weight:750;min-width:0;overflow-wrap:anywhere}
-.ttl h2 small{display:block;font-size:15px;font-weight:500;color:var(--sub)}
-.ttl .who{color:var(--now);font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
-.seek{width:100%;margin:12px 0 2px;accent-color:var(--now);display:block;height:18px}
-.btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.btns .i{width:44px;height:44px;border-radius:50%;display:grid;place-content:center}
-.btns .i:hover{background:var(--line)}
-.btns .play{background:var(--now);color:#10201a}
-.btns .play:hover{background:var(--now);filter:brightness(1.1)}
-.time{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums;margin-left:6px}
-.mix{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer;min-height:44px}
+.info{flex:none;padding:18px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center}
+.info h2{margin:0;font-size:clamp(23px,2.5vw,32px);line-height:1.25;font-weight:850;letter-spacing:-.02em;overflow-wrap:anywhere}
+.info .ar{color:var(--sub);margin:0}
+.info .who{color:var(--now);font-weight:700;white-space:nowrap}
+.mix{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer;min-height:32px;justify-self:end}
 .mix input{width:18px;height:18px;accent-color:var(--now);margin:0}
-.msg{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.msg{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--sub)}
 .msg a{color:var(--now)}
-.notes{overflow-y:auto;padding:16px 10px 24px 0;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.notes{overflow-y:auto;background:var(--deck);border-radius:12px;padding:20px 22px;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .note+.note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 .note h3{margin:0 0 8px;font-size:14px;font-weight:650;color:var(--now)}
 .note.b h3{color:var(--b)}.note.s h3{color:var(--s)}
@@ -58,7 +53,34 @@ h1{margin:0;font-size:34px;line-height:1.2;letter-spacing:-.02em;font-weight:800
 .also{margin-top:22px;font-size:15px;color:var(--sub)}
 .also a{color:var(--now)}
 .empty{color:var(--sub);margin:0}
-.list{padding:16px 0 80px;min-width:0}
+.list{padding:0;min-width:0;margin-top:300px;margin-top:calc(300px - 78px)}
+/* 아래 재생 막대: 홈과 듣기 화면에 똑같이 */
+#bar{--th:160px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--deck);border-top:1px solid var(--line);transition:transform .3s}
+body.home:not(.live) #bar{transform:translateY(110%);visibility:hidden}
+#bar .in{max-width:1240px;margin:0 auto;padding:8px 24px;display:flex;align-items:center;gap:16px}
+#bar .th{width:var(--th);aspect-ratio:16/9;border-radius:6px;object-fit:cover;display:block;background:#000;flex:none}
+#bar .nm{flex:1;min-width:0;text-align:left}
+#bar .nm b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;line-height:1.35;font-weight:750}
+#bar .nm small{display:block;font-size:15px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .nm:hover b{text-decoration:underline;text-underline-offset:4px}
+#bar .who{color:var(--now);font-weight:700;font-size:15px;white-space:nowrap}
+.btns{display:flex;align-items:center;gap:6px}
+.btns .i{width:44px;height:44px;border-radius:50%;display:grid;place-content:center}
+.btns .i:hover{background:var(--line)}
+.btns .play{background:var(--now);color:#10201a}
+.btns .play:hover{background:var(--now);filter:brightness(1.1)}
+.time{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.seek{position:absolute;left:0;right:0;top:-9px;width:100%;margin:0;height:18px;appearance:none;background:none;cursor:pointer;--p:0%}
+.seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--now) var(--p),var(--line) var(--p))}
+.seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--now);margin-top:-5.5px}
+.seek::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--now) var(--p),var(--line) var(--p))}
+.seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--now)}
+/* 홈에서는 영상이 막대 안 그림 자리로 내려온다 */
+body.home .app{display:block;padding:0;height:0}
+body.home>.band,body.home .head,body.home .list,body.home .info,body.home .notes,body.home #more{display:none!important}
+body.home .np{position:static;display:block;padding:0;max-height:none}
+body.home .stage{position:fixed;z-index:21;width:160px;left:max(24px,calc(50% - 596px));bottom:8px;border-radius:6px;box-shadow:none}
+body.home:not(.live) .stage{visibility:hidden}
 .tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .tabs button{padding:9px 0;min-height:44px;color:var(--sub);font-weight:650;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs button.on{color:var(--ink);border-color:var(--now)}
@@ -81,19 +103,6 @@ h1{margin:0;font-size:34px;line-height:1.2;letter-spacing:-.02em;font-weight:800
 .turn.b h3{color:var(--b)}.turn.s h3{color:var(--s)}
 .turn:first-child{margin-top:12px;border:0;padding:0}
 .turn p{margin:4px 0 0;color:var(--sub);white-space:pre-wrap;font-size:15px}
-@media (max-width:860px){
- .app{display:block;padding:0 16px}
- .head{padding:22px 0 14px}h1{font-size:26px}
- .booth{position:static;display:contents;max-height:none}
- .stage{position:sticky;top:0;z-index:5;margin:0 -16px;border-radius:0}
- .ttl h2{font-size:19px}
- .notes{max-height:none;overflow:visible;padding:16px 0 8px}
- .notes.clip{max-height:230px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent)}
- .row{grid-template-columns:44px 64px minmax(0,1fr) auto;gap:10px}.row img{width:64px;height:36px}
- .row .in{padding-left:8px}
-}
-
-.head{padding:18px 0 14px}.head a{font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-block;padding:8px 0}
 /* 홈 */
 #home{display:none}
 body.home #home{display:block}
@@ -142,16 +151,6 @@ body.playing:not(.s) .lp.b i,body.playing.s .lp.s i{animation-play-state:running
 .card q{display:block;quotes:none;margin-top:6px;font-size:14.5px;line-height:1.5;color:#d9e2d4}
 .foot{padding:56px 24px 48px;color:var(--sub);font-size:15px}
 .foot a{color:var(--ink)}
-/* 홈에서는 플레이어가 아래 막대로 내려온다 (영상은 그대로 이어짐) */
-body.home .app{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:none;padding:0;display:block;background:var(--deck);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden}
-body.home.live .app{transform:none;visibility:visible}
-body.home .head,body.home .list,body.home .notes,body.home #more,body.home .seek,body.home .mix{display:none!important}
-body.home .booth{position:static;display:flex;flex-direction:row;align-items:center;gap:16px;padding:8px 24px;max-width:1240px;margin:0 auto}
-body.home .stage{position:relative;margin:0;width:160px;border-radius:6px}
-body.home .ctl{flex:1;min-width:0;display:flex;align-items:center;gap:16px;border:0;padding:0}
-body.home .ttl{flex:1;min-width:0}body.home .ttl h2{font-size:17px;cursor:pointer}
-body.home .ttl h2:hover{text-decoration:underline;text-underline-offset:4px}
-body.home .btns{flex-wrap:nowrap}body.home .msg{display:none}
 @media (max-width:860px){
  .hero .in{grid-template-columns:1fr;padding:28px 16px 36px;gap:22px;min-height:0}
  .decks{order:-1;max-width:330px;justify-self:center}
@@ -162,54 +161,69 @@ body.home .btns{flex-wrap:nowrap}body.home .msg{display:none}
  .sh{margin:36px 0 10px}.shelf{margin:0 -16px;padding:4px 16px 8px;gap:14px;scroll-padding:16px}
  .sh div{display:none}.card{flex-basis:152px}.card img{width:152px;height:152px}
  .foot{padding:40px 16px}
- body.home .booth{padding:8px 12px;gap:10px}body.home .stage{width:112px}
- body.home .who,body.home .time,body.home #prev{display:none}body.home .ttl h2{font-size:15px}body.home .ctl{gap:4px}
 }
 #more{display:none}
-@media (max-width:860px){#more{display:block;width:100%;min-height:44px;color:var(--now);font-weight:650}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:860px){
+ .app{display:block;padding:0 16px 110px}
+ .band{height:210px}.band .mini{width:210px;top:-26px;right:-34px}
+ .head{padding:20px 0 18px}.head a{font-size:27px;gap:8px}
+ .np{position:static;display:block;max-height:none;padding:0}
+ .info{padding:16px 0 14px}
+ .notes{overflow:visible;padding:16px 16px 18px}
+ .notes.clip{max-height:236px;overflow:hidden;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+ #more:not([hidden]){display:block;width:100%;min-height:44px;color:var(--now);font-weight:650}
+ .list{margin-top:26px}
+ .row{grid-template-columns:44px 64px minmax(0,1fr) auto;gap:10px}.row img{width:64px;height:36px}
+ .row .in{padding-left:8px}
+ #bar{--th:112px}#bar .in{padding:8px 12px;gap:10px}
+ #bar .nm b{font-size:15px}#bar .nm small{font-size:14px}
+ #bar .who,#bar .time,#bar #prev{display:none}
+ body.home .stage{width:112px;left:12px}
+}
+@media (max-width:860px) and (min-width:440px){#bar #prev{display:grid}}
+@media (max-width:439px){.band .mini{width:150px;top:-30px;right:-46px}.head a{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="home">
 <main id="home">
  <section class="hero"><canvas id="snow" aria-hidden="true"></canvas><div class="in">
   <div><h1>크리스마스<br>간담회</h1>
-   <p class="when">2026년 12월 24일 밤 9:43 – 25일 새벽 3:01</p><p class="djs">DJ 행동주의자, DJ 브레익스루 · 61곡, 약 4시간 15분</p>
+   <p class="when">2026년 12월 24일</p><p class="djs">DJ 행동주의자, DJ 브레익스루</p>
    <div class="cta"><button class="m" id="hplay"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>처음부터 듣기</button><button class="r" id="resume" hidden></button></div></div>
-  <div class="decks" aria-hidden="true"><div class="lp b"><i><img id="lab-b" alt=""></i></div><div class="lp s"><i><img id="lab-s" alt=""></i></div></div>
+  <div class="decks" aria-hidden="true"><div class="lp b"><i><img class="lab-b" alt=""></i></div><div class="lp s"><i><img class="lab-s" alt=""></i></div></div>
  </div></section>
  <section class="sec duo" aria-label="DJ">
-  <button class="dj b" id="go-b"><span class="cov" id="cov-b"></span><span><h2>행동주의자</h2><p class="m">밤 9:43 – 11:53 · <span id="n-b"></span></p><p class="l" id="line-b"></p><span class="p"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>이 순서만 듣기</span></span></button>
-  <button class="dj s" id="go-s"><span class="cov" id="cov-s"></span><span><h2>브레익스루</h2><p class="m">밤 11:56 – 새벽 3:01 · <span id="n-s"></span></p><p class="l" id="line-s"></p><span class="p"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>이 순서만 듣기</span></span></button>
+  <button class="dj b" id="go-b"><span class="cov" id="cov-b"></span><span><h2>행동주의자</h2><p class="m"><span id="n-b"></span></p><p class="l" id="line-b"></p><span class="p"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>이 순서만 듣기</span></span></button>
+  <button class="dj s" id="go-s"><span class="cov" id="cov-s"></span><span><h2>브레익스루</h2><p class="m"><span id="n-s"></span></p><p class="l" id="line-s"></p><span class="p"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>이 순서만 듣기</span></span></button>
  </section>
  <section class="sec"><div class="sh"><h2>행동주의자의 글과 함께 듣는 곡</h2><div><button data-sc="b" data-d="0" aria-label="왼쪽으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button data-sc="b" data-d="1" aria-label="오른쪽으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="shelf" id="shelf-b"></div></section>
  <section class="sec"><div class="sh"><h2>브레익스루의 이야기와 함께 듣는 곡</h2><div><button data-sc="s" data-d="0" aria-label="왼쪽으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button data-sc="s" data-d="1" aria-label="오른쪽으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="shelf" id="shelf-s"></div></section>
  <p class="sec foot"><a href="#play">전체 곡 목록 보기</a></p>
 </main>
+<div class="band" aria-hidden="true"><div class="decks mini"><div class="lp b"><i><img class="lab-b" alt=""></i></div><div class="lp s"><i><img class="lab-s" alt=""></i></div></div></div>
 <div class="app">
- <header class="head"><a href="#home">크리스마스 간담회</a></header>
- <section class="booth" aria-label="재생">
+ <header class="head"><a href="#home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" role="img" aria-label="홈으로"><path d="M15 4l-8 8 8 8"/></svg>크리스마스 간담회</a></header>
+ <section class="np" aria-label="지금 듣는 곡">
   <div class="stage" id="stage"><div class="deck on"><div id="d0"></div></div><div class="deck"><div id="d1"></div></div>
    <button class="start" id="start"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><b id="startt">첫 곡부터 듣기</b></button></div>
-  <div class="ctl">
-   <div class="ttl"><h2 id="tt"></h2><div class="who" id="who"></div></div>
-   <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
-   <div class="btns">
-    <button class="i" id="prev" aria-label="이전 곡"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-    <button class="i play" id="play" aria-label="재생"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path id="pi" d="M7 4v16l13-8z"/></svg></button>
-    <button class="i" id="next" aria-label="다음 곡"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-    <span class="time" id="time">0:00</span>
-    <label class="mix" id="mixl"><input type="checkbox" id="mix" checked>곡 겹쳐 잇기</label>
-   </div>
-   <p class="msg" id="msg" role="status" hidden></p>
-  </div>
+  <div class="info"><h2 id="tt"></h2><span class="who" id="who"></span><p class="ar" id="ar"></p>
+   <label class="mix" id="mixl"><input type="checkbox" id="mix" checked>곡 겹쳐 잇기</label>
+   <p class="msg" id="msg" role="status" hidden></p></div>
   <div class="notes" id="notes" tabindex="0" aria-label="이 곡의 글"></div>
   <button id="more" hidden>글 전체 보기</button>
  </section>
  <section class="list" aria-label="곡 목록"><div class="tabs" id="tabs"></div><div id="rows"></div></section>
 </div>
-<script src="data.js?v=3"></script>
-<script src="player.js?v=3"></script>
+<div id="bar" role="region" aria-label="재생"><input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+ <div class="in"><img class="th" id="bimg" alt=""><button class="nm" id="nm"><b id="bt"></b><small id="bs"></small></button><span class="who" id="bw"></span>
+  <div class="btns">
+   <button class="i" id="prev" aria-label="이전 곡"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+   <button class="i play" id="play" aria-label="재생"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path id="pi" d="M7 4v16l13-8z"/></svg></button>
+   <button class="i" id="next" aria-label="다음 곡"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div><span class="time" id="time">0:00</span></div></div>
+<script src="data.js?v=5"></script>
+<script src="player.js?v=5"></script>
 <script>
 (function(){var c=document.getElementById('snow'),x=c.getContext('2d'),f=[],w,h;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 function size(){w=c.width=c.clientWidth;h=c.height=c.clientHeight;}
