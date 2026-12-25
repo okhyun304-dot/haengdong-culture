@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="크리스마스 간담회">
+<meta property="og:description" content="DJ 행동주의자, DJ 브레익스루. 그날 밤 함께 들은 61곡을 순서대로 이어 듣습니다.">
+<meta property="og:image" content="https://okhyun304-dot.github.io/haengdong-culture/christmas/og.png">
+<meta property="og:url" content="https://okhyun304-dot.github.io/haengdong-culture/christmas/">
+<meta property="og:type" content="website">
+<title>크리스마스 간담회</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#0c1d18;--deck:#143028;--line:#264a3f;--ink:#f6efe0;--sub:#a5bcb0;--b:#f3bd5b;--s:#a4d0f5;--red:#a51d2a;--now:var(--b);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+body.s{--now:var(--s)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+[hidden]{display:none!important}
+.app{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px}
+.head{grid-column:1/-1;padding:36px 0 22px}
+h1{margin:0;font-size:34px;line-height:1.2;letter-spacing:-.02em;font-weight:800}
+.head p{margin:8px 0 0;color:var(--sub);max-width:60ch}
+.booth{position:sticky;top:0;align-self:start;max-height:100vh;display:flex;flex-direction:column;padding:16px 0}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;flex:none}
+.deck{position:absolute;inset:0;transition:opacity .4s;opacity:0;pointer-events:none}
+.deck.on{opacity:1;pointer-events:auto;z-index:1}
+.deck iframe,.deck>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.start{position:absolute;inset:0;z-index:3;width:100%;display:grid;place-content:center;justify-items:center;gap:12px;background:#0009 center/cover;background-blend-mode:multiply;background-color:#5d6b60}
+.start span{width:76px;height:76px;border-radius:50%;background:var(--b);color:#10201a;display:grid;place-content:center}
+.start b{font-size:18px;text-shadow:0 1px 8px #000}
+.ctl{flex:none;padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.ttl{display:flex;gap:14px;align-items:baseline;justify-content:space-between}
+.ttl h2{margin:0;font-size:21px;line-height:1.35;font-weight:750;min-width:0;overflow-wrap:anywhere}
+.ttl h2 small{display:block;font-size:15px;font-weight:500;color:var(--sub)}
+.ttl .who{color:var(--now);font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
+.seek{width:100%;margin:12px 0 2px;accent-color:var(--now);display:block;height:18px}
+.btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btns .i{width:44px;height:44px;border-radius:50%;display:grid;place-content:center}
+.btns .i:hover{background:var(--line)}
+.btns .play{background:var(--now);color:#10201a}
+.btns .play:hover{background:var(--now);filter:brightness(1.1)}
+.time{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums;margin-left:6px}
+.mix{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer;min-height:44px}
+.mix input{width:18px;height:18px;accent-color:var(--now);margin:0}
+.msg{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.msg a{color:var(--now)}
+.notes{overflow-y:auto;padding:16px 10px 24px 0;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.note+.note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.note h3{margin:0 0 8px;font-size:14px;font-weight:650;color:var(--now)}
+.note.b h3{color:var(--b)}.note.s h3{color:var(--s)}
+.note p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:62ch}
+.also{margin-top:22px;font-size:15px;color:var(--sub)}
+.also a{color:var(--now)}
+.empty{color:var(--sub);margin:0}
+.list{padding:16px 0 80px;min-width:0}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tabs button{padding:9px 0;min-height:44px;color:var(--sub);font-weight:650;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--now)}
+.row{display:grid;grid-template-columns:50px 72px minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:8px;--c:var(--b)}
+.row.s{--c:var(--s)}
+.row .go{grid-column:1/4;display:grid;grid-template-columns:subgrid;align-items:center;text-align:left;padding:7px 0 7px 8px;border-radius:8px;min-width:0}
+.row:hover{background:var(--deck)}
+.row time{color:var(--c);font-size:14px;font-variant-numeric:tabular-nums}
+.row img{width:72px;height:41px;object-fit:cover;border-radius:4px;display:block;background:var(--line)}
+.row b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.row small{display:block;color:var(--sub);font-size:14px;line-height:1.4}
+.row .rd{min-width:44px;min-height:44px;color:var(--sub);font-size:14px;padding-right:8px}
+.row .rd:hover{color:var(--ink)}
+.row.on{background:var(--deck)}
+.row.on b{color:var(--c)}
+.row.bad{opacity:.5}
+.row .in{grid-column:1/-1;padding:6px 16px 20px 58px;--now:var(--c)}
+.turn{margin:26px 0 14px;padding:18px 0 0;border-top:1px solid var(--line)}
+.turn h3{margin:0;font-size:19px;font-weight:750}
+.turn.b h3{color:var(--b)}.turn.s h3{color:var(--s)}
+.turn:first-child{margin-top:12px;border:0;padding:0}
+.turn p{margin:4px 0 0;color:var(--sub);white-space:pre-wrap;font-size:15px}
+@media (max-width:860px){
+ .app{display:block;padding:0 16px}
+ .head{padding:22px 0 14px}h1{font-size:26px}
+ .booth{position:static;display:contents;max-height:none}
+ .stage{position:sticky;top:0;z-index:5;margin:0 -16px;border-radius:0}
+ .ttl h2{font-size:19px}
+ .notes{max-height:none;overflow:visible;padding:16px 0 8px}
+ .notes.clip{max-height:230px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent)}
+ .row{grid-template-columns:44px 64px minmax(0,1fr) auto;gap:10px}.row img{width:64px;height:36px}
+ .row .in{padding-left:8px}
+}
+
+.head{padding:18px 0 14px}.head a{font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-block;padding:8px 0}
+/* 홈 */
+#home{display:none}
+body.home #home{display:block}
+body.home.live #home{padding-bottom:120px}
+.hero{background:var(--red);color:#fff3dc;overflow:hidden;position:relative}
+.hero .in{max-width:1240px;margin:0 auto;padding:64px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(620px,82vh)}
+.hero h1{font:400 clamp(52px,8.2vw,112px)/1.02 "Gasoek One",sans-serif;letter-spacing:-.01em;margin:0}
+.hero .when{margin:22px 0 0;font-size:18px;font-weight:600}
+.hero .djs{margin:2px 0 0;font-size:18px;color:#ffd9b8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cta button{min-height:54px;border-radius:27px;padding:0 26px;font-weight:750;font-size:17px;display:flex;align-items:center;gap:10px}
+.cta .m{background:#fff3dc;color:#7c101c}.cta .m:hover{background:#fff}
+.cta .r{border:1.5px solid #fff3dc80;color:#fff3dc}.cta .r:hover{border-color:#fff3dc}
+.hero button:focus-visible{outline-color:#fff3dc}
+.decks{position:relative;aspect-ratio:1.18;width:100%;max-width:600px;justify-self:end}
+.lp{position:absolute;width:66%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#17110f 0 2px,#261d1a 2.5px 4px);box-shadow:0 18px 40px #3d040b99}
+.lp::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,#fff0 0 8%,#ffffff24 12%,#fff0 17% 57%,#ffffff1c 62%,#fff0 67%)}
+.lp i{position:absolute;inset:29%;border-radius:50%;overflow:hidden;border:7px solid var(--c)}
+.lp i img{width:100%;height:100%;object-fit:cover;display:block}
+.lp::after{content:"";position:absolute;inset:48.6%;border-radius:50%;background:var(--red);z-index:1}
+.lp.b{left:0;top:0;--c:var(--b)}.lp.s{right:0;bottom:0;--c:var(--s)}
+.lp i{animation:spin 6s linear infinite paused}
+body.playing:not(.s) .lp.b i,body.playing.s .lp.s i{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sec{max-width:1240px;margin:0 auto;padding:0 24px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:44px}
+.dj{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:22px;text-align:left;background:var(--deck);border-radius:12px;padding:18px;align-items:center;--c:var(--b);transition:background .2s}
+.dj.s{--c:var(--s)}.dj:hover{background:#1a3c32}
+.cov{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden;aspect-ratio:1}
+.cov img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;min-width:0}
+.dj h2{margin:0;font-size:clamp(23px,2.5vw,32px);line-height:1.2;font-weight:850;letter-spacing:-.02em;color:var(--c)}
+.dj .m{margin:6px 0 0;color:var(--sub);font-size:15px}
+.dj .l{margin:12px 0 0;font-size:16px;line-height:1.55}
+.dj .p{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;color:var(--c);font-size:15px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:52px 0 14px}
+.sh h2{margin:0;font-size:22px;font-weight:750;letter-spacing:-.01em}
+.sh div{display:flex;gap:4px}.sh button{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;color:var(--sub)}.sh button:hover{background:var(--deck);color:var(--ink)}
+.shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -24px;padding:4px 24px 8px;scroll-padding:24px}
+.shelf::-webkit-scrollbar{display:none}
+.card{flex:0 0 190px;scroll-snap-align:start;text-align:left;align-self:flex-start}
+.card img{width:190px;height:190px;object-fit:cover;border-radius:8px;display:block;background:var(--deck);transition:filter .2s}
+.card:hover img{filter:brightness(1.15)}
+.card b{display:block;margin-top:10px;font-weight:700;line-height:1.35}
+.card small{display:block;color:var(--sub);font-size:14px}
+.card q{display:block;quotes:none;margin-top:6px;font-size:14.5px;line-height:1.5;color:#d9e2d4}
+.foot{padding:56px 24px 48px;color:var(--sub);font-size:15px}
+.foot a{color:var(--ink)}
+/* 홈에서는 플레이어가 아래 막대로 내려온다 (영상은 그대로 이어짐) */
+body.home .app{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:none;padding:0;display:block;background:var(--deck);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden}
+body.home.live .app{transform:none;visibility:visible}
+body.home .head,body.home .list,body.home .notes,body.home #more,body.home .seek,body.home .mix{display:none!important}
+body.home .booth{position:static;display:flex;flex-direction:row;align-items:center;gap:16px;padding:8px 24px;max-width:1240px;margin:0 auto}
+body.home .stage{position:relative;margin:0;width:160px;border-radius:6px}
+body.home .ctl{flex:1;min-width:0;display:flex;align-items:center;gap:16px;border:0;padding:0}
+body.home .ttl{flex:1;min-width:0}body.home .ttl h2{font-size:17px;cursor:pointer}
+body.home .ttl h2:hover{text-decoration:underline;text-underline-offset:4px}
+body.home .btns{flex-wrap:nowrap}body.home .msg{display:none}
+@media (max-width:860px){
+ .hero .in{grid-template-columns:1fr;padding:28px 16px 36px;gap:22px;min-height:0}
+ .decks{order:-1;max-width:330px;justify-self:center}
+ .hero h1{font-size:clamp(52px,17vw,84px)}.hero .when,.hero .djs{font-size:16px}.hero .when{margin-top:14px}
+ .cta{margin-top:22px}
+ .sec{padding:0 16px}.duo{grid-template-columns:1fr;gap:14px;padding-top:20px}
+ .dj{grid-template-columns:112px minmax(0,1fr);gap:16px;padding:14px}
+ .sh{margin:36px 0 10px}.shelf{margin:0 -16px;padding:4px 16px 8px;gap:14px;scroll-padding:16px}
+ .sh div{display:none}.card{flex-basis:152px}.card img{width:152px;height:152px}
+ .foot{padding:40px 16px}
+ body.home .booth{padding:8px 12px;gap:10px}body.home .stage{width:112px}
+ body.home .who,body.home .time,body.home #prev{display:none}body.home .ttl h2{font-size:15px}body.home .ctl{gap:4px}
+}
+#more{display:none}
+@media (max-width:860px){#more{display:block;width:100%;min-height:44px;color:var(--now);font-weight:650}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="home">
+<main id="home">
+ <section class="hero"><canvas id="snow" aria-hidden="true"></canvas><div class="in">
+  <div><h1>크리스마스<br>간담회</h1>
+   <p class="when">2026년 12월 24일 밤 9:43 – 25일 새벽 3:01</p><p class="djs">DJ 행동주의자, DJ 브레익스루 · 61곡, 약 4시간 15분</p>
+   <div class="cta"><button class="m" id="hplay"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>처음부터 듣기</button><button class="r" id="resume" hidden></button></div></div>
+  <div class="decks" aria-hidden="true"><div class="lp b"><i><img id="lab-b" alt=""></i></div><div class="lp s"><i><img id="lab-s" alt=""></i></div></div>
+ </div></section>
+ <section class="sec duo" aria-label="DJ">
+  <button class="dj b" id="go-b"><span class="cov" id="cov-b"></span><span><h2>행동주의자</h2><p class="m">밤 9:43 – 11:53 · <span id="n-b"></span></p><p class="l" id="line-b"></p><span class="p"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>이 순서만 듣기</span></span></button>
+  <button class="dj s" id="go-s"><span class="cov" id="cov-s"></span><span><h2>브레익스루</h2><p class="m">밤 11:56 – 새벽 3:01 · <span id="n-s"></span></p><p class="l" id="line-s"></p><span class="p"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>이 순서만 듣기</span></span></button>
+ </section>
+ <section class="sec"><div class="sh"><h2>행동주의자의 글과 함께 듣는 곡</h2><div><button data-sc="b" data-d="0" aria-label="왼쪽으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button data-sc="b" data-d="1" aria-label="오른쪽으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="shelf" id="shelf-b"></div></section>
+ <section class="sec"><div class="sh"><h2>브레익스루의 이야기와 함께 듣는 곡</h2><div><button data-sc="s" data-d="0" aria-label="왼쪽으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button data-sc="s" data-d="1" aria-label="오른쪽으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="shelf" id="shelf-s"></div></section>
+ <p class="sec foot"><a href="#play">전체 곡 목록 보기</a></p>
+</main>
+<div class="app">
+ <header class="head"><a href="#home">크리스마스 간담회</a></header>
+ <section class="booth" aria-label="재생">
+  <div class="stage" id="stage"><div class="deck on"><div id="d0"></div></div><div class="deck"><div id="d1"></div></div>
+   <button class="start" id="start"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><b id="startt">첫 곡부터 듣기</b></button></div>
+  <div class="ctl">
+   <div class="ttl"><h2 id="tt"></h2><div class="who" id="who"></div></div>
+   <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+   <div class="btns">
+    <button class="i" id="prev" aria-label="이전 곡"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="i play" id="play" aria-label="재생"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path id="pi" d="M7 4v16l13-8z"/></svg></button>
+    <button class="i" id="next" aria-label="다음 곡"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <span class="time" id="time">0:00</span>
+    <label class="mix" id="mixl"><input type="checkbox" id="mix" checked>곡 겹쳐 잇기</label>
+   </div>
+   <p class="msg" id="msg" role="status" hidden></p>
+  </div>
+  <div class="notes" id="notes" tabindex="0" aria-label="이 곡의 글"></div>
+  <button id="more" hidden>글 전체 보기</button>
+ </section>
+ <section class="list" aria-label="곡 목록"><div class="tabs" id="tabs"></div><div id="rows"></div></section>
+</div>
+<script src="data.js?v=3"></script>
+<script src="player.js?v=3"></script>
+<script>
+(function(){var c=document.getElementById('snow'),x=c.getContext('2d'),f=[],w,h;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function size(){w=c.width=c.clientWidth;h=c.height=c.clientHeight;}
+addEventListener('resize',size);size();for(var i=0;i<70;i++)f.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,p:Math.random()*6});
+(function d(t){requestAnimationFrame(d);if(!document.body.classList.contains('home'))return;if(!w||c.clientWidth!==w)size();x.clearRect(0,0,w,h);x.fillStyle='#fff3dc';
+f.forEach(function(s){s.y+=s.r*.0004;if(s.y>1.02){s.y=-.02;s.x=Math.random();}x.globalAlpha=.25+s.r*.18;x.beginPath();x.arc(s.x*w+Math.sin(t/1800+s.p)*10,s.y*h,s.r,0,7);x.fill();});})(0);})();
+</script>
+</body>
+</html>
