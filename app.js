@@ -2,17 +2,17 @@
 'use strict';
 var PAGE=document.body.getAttribute('data-page'), BASE=document.body.getAttribute('data-base')||'';
 var APP=document.getElementById('app'), MODAL=document.getElementById('modal'), MB=document.getElementById('mb');
-var SITE=location.href.replace(/[#?].*$/,'').replace(/(movie|music|game)\/(index\.html)?$/,'').replace(/index\.html$/,'');
+var SITE=location.href.replace(/[#?].*$/,'').replace(/(movie|music|game|2026)\/(index\.html)?$/,'').replace(/index\.html$/,'');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
 function norm(s){return String(s||'').toLowerCase().replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3]/g,'');}
 var cache={};
-function load(n){if(cache[n])return cache[n];cache[n]=fetch(BASE+'data/'+n+'.json?v=6').then(function(r){if(!r.ok)throw new Error(n);return r.json();});return cache[n];}
+function load(n){if(cache[n])return cache[n];cache[n]=fetch(BASE+'data/'+n+'.json?v=7').then(function(r){if(!r.ok)throw new Error(n);return r.json();});return cache[n];}
 function $(id){return document.getElementById(id);}
 function fmt(d){return d?String(d).replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1.$2.$3'):'';}
 function yt(v){return 'https://www.youtube.com/watch?v='+encodeURIComponent(v);}
 
 /* 메뉴 */
-document.getElementById('nav').innerHTML=[['home','홈',''],['movie','영화','movie/'],['music','음악','music/'],['game','게임','game/']].map(function(x){
+document.getElementById('nav').innerHTML=[['home','홈',''],['year','2026','2026/'],['movie','영화','movie/'],['music','음악','music/'],['game','게임','game/']].map(function(x){
   return '<a href="'+BASE+x[2]+'" class="'+(PAGE===x[0]?'on':'')+'">'+x[1]+'</a>';}).join('');
 
 /* 상세 창 (주소 끝 #아이디 로 바로 열림, 뒤로가기로 닫힘) */
@@ -40,7 +40,8 @@ function pager(list,n,render,box,step){
 function home(){
   Promise.all([load('movies'),load('music'),load('games')]).then(function(r){
     var mv=r[0],mu=r[1],gm=r[2];var tracks=0,songs=0;mu.books.forEach(function(b){tracks+=b.tracks.length;b.tracks.forEach(function(t){songs+=t.songs.length;});});var shn=(mu.shared||[]).length;
-    APP.innerHTML='<section class="hero"><h1>행동모임 문화 아카이브</h1><p>모임에서 공부하고, 추천하고, 감상한 영화·음악·게임을 작품별로 찾아봅니다.</p></section><div class="big">'+
+    APP.innerHTML='<section class="hero"><h1>행동모임 문화 아카이브</h1><p>모임에서 공부하고, 추천하고, 감상한 영화·음악·게임을 작품별로 찾아봅니다.</p></section>'+
+      '<a class="bigcard yr" href="2026/"><div><div class="nm">2026년 돌아보기</div><div class="ds">1월부터 12월까지, 매주 함께한 BMW와 과제, 영화, 활동을 날짜순으로 봅니다.</div></div><span>1년 보기 →</span></a><div class="big">'+
       card('movie','🎬','행동영화',mv.length+'편','BMW 지정작 '+mv.filter(function(x){return x.bmw.length}).length+'편 · 모임 감상작 · 대장님 말씀 · 강의')+
       card('music','🎧','행동음악','음악방 공유곡 '+shn+' · 행동힙합 '+mu.books.length+'권 '+songs+'곡','대장님 음악 코멘터리, 음악방에서 함께 들은 곡, 행동힙합에 실린 글과 곡')+
       card('game','🎮','행동게임',gm.length+'개 게임 · 강의록 꼭지','게임 정보와 행동게임 강의록 전문')+'</div>'+
@@ -212,5 +213,46 @@ function music(){
   });
 }
 
-if(PAGE==='movie')movie();else if(PAGE==='music')music();else if(PAGE==='game')game();else home();
+/* ================= 2026 돌아보기 (날짜순) ================= */
+function year(){
+  load('year2026').then(function(all){
+    var bmw=all.filter(function(r){return r.k==='bmw';}),ev=all.filter(function(r){return r.k==='ev';});
+    var hw=[],fm=[];
+    bmw.forEach(function(r){r.h.forEach(function(h){hw.push({r:r,h:h});});r.f.forEach(function(f){fm.push({r:r,f:f});});});
+    function md(d){return (+d.slice(5,7))+'월 '+(+d.slice(8))+'일';}
+    function key(d){return d.slice(5,7)+d.slice(8);}
+    function dot(d){return (+d.slice(5,7))+'.'+(+d.slice(8));}
+    function filmHTML(f){var inner=(f.img?'<img loading="lazy" src="'+esc(BASE+f.img)+'" alt="">':'')+'<span>'+esc(f.t)+(f.m?'<small>'+esc(f.m)+'</small>':'')+'</span>';
+      return f.id?'<a class="yf" href="'+BASE+'movie/#'+esc(f.id)+'">'+inner+'</a>':'<span class="yf">'+inner+'</span>';}
+    function week(r){
+      return '<article class="wk" id="d'+key(r.d)+'"><div class="cv'+(r.c?'':' no')+'">'+(r.c?'<img loading="lazy" src="'+esc(BASE+r.c)+'" alt="">':'')+'<b>'+dot(r.d)+'</b></div><div class="bd"><div class="kd">'+md(r.d)+' BMW</div><h3>'+esc(r.t)+'</h3><dl>'+
+        '<dt>과제</dt><dd>'+r.h.map(function(h){return '<p><b>'+esc(h.t)+'</b>'+(h.s?'<br>'+esc(h.s):'')+'</p>';}).join('')+'</dd>'+
+        '<dt>영화</dt><dd class="fs">'+r.f.map(filmHTML).join('')+'</dd>'+
+        '<dt>강의·활동</dt><dd><ul>'+r.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></dd></dl>'+
+        (r.m?'<details><summary>이 주에 음악방에서 나눈 곡 '+r.m.length+'</summary><div class="songs">'+r.m.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">▶ <span>'+esc(x.t)+(x.a?' <small>'+esc(x.a)+'</small>':'')+'</span></a>';}).join('')+'</div></details>':'')+'</div></article>';}
+    function evt(r){return '<div class="ev"><div class="ed">'+md(r.d)+'</div><div><small>'+esc(r.g)+'</small><b>'+esc(r.t)+'</b><p>'+esc(r.s)+(r.u?' <a href="'+esc(BASE+r.u)+'">'+esc(r.ut)+' →</a>':'')+'</p></div></div>';}
+    function gt(r,img,t,sub){return '<button class="tile" data-day="'+key(r.d)+'"><div class="pic">'+(img?'<img loading="lazy" src="'+esc(BASE+img)+'" alt="">':'<b class="nd2">'+dot(r.d)+'</b>')+'</div><div class="t">'+esc(t)+'</div><div class="m">'+esc(sub)+'</div></button>';}
+    var V=[['all','날짜순',all.length],['hw','과제',hw.length],['fm','영화',fm.length],['ev','함께한 활동',ev.length]],v='all';
+    APP.innerHTML='<div class="ph"><h1>2026년 돌아보기</h1><p>1월 4일부터 12월 27일까지, BMW '+bmw.length+'번의 일요일과 그 사이에 함께한 일들입니다.</p></div>'+
+      '<div class="ybar"><div class="bar one" id="yv"></div><div class="bar one" id="ym"></div></div><div id="yr"></div>'+
+      '<div class="foot">날짜는 BMW가 열린 일요일 기준입니다. 과제는 발표한 주에, 영화는 그 주에 다룬 작품으로 적었습니다.</div>';
+    function months(fn){var h='',m='';all.forEach(function(r){var x=r.d.slice(5,7),s=fn(r);if(!s)return;if(x!==m){if(m)h+='</section>';m=x;h+='<section class="mo" id="m'+x+'"><h2>'+(+x)+'월</h2>';}h+=s;});return h+(m?'</section>':'');}
+    function mgrid(list,fn){var h='',m='';list.forEach(function(o){var x=o.r.d.slice(5,7);if(x!==m){if(m)h+='</div></section>';m=x;h+='<section class="mo" id="m'+x+'"><h2>'+(+x)+'월</h2><div class="grid">';}h+=fn(o);});return h+'</div></section>';}
+    function draw(){
+      $('yv').innerHTML=V.map(function(x){return '<button class="chip'+(v===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+(x[0]==='all'?'':' '+x[2])+'</button>';}).join('');
+      $('yr').innerHTML=v==='all'?months(function(r){return r.k==='bmw'?week(r):evt(r);}):v==='ev'?months(function(r){return r.k==='ev'?evt(r):'';}):
+        v==='hw'?mgrid(hw,function(o){return gt(o.r,o.h.c,o.h.t,md(o.r.d));}):mgrid(fm,function(o){return gt(o.r,o.f.img,o.f.t,md(o.r.d));});
+      $('ym').innerHTML=[].map.call($('yr').querySelectorAll('.mo'),function(s){return '<button class="mm" data-m="'+s.id+'">'+(+s.id.slice(1))+'월</button>';}).join('');mark();}
+    function mark(){var cur='',lim=$('ym').getBoundingClientRect().bottom+40;$('yr').querySelectorAll('.mo').forEach(function(s){if(!cur||s.getBoundingClientRect().top<=lim)cur=s.id;});
+      $('ym').querySelectorAll('.mm').forEach(function(b){var on=b.getAttribute('data-m')===cur;if(on&&!b.classList.contains('on')){var p=$('ym');p.scrollLeft=b.offsetLeft-p.offsetLeft-p.clientWidth/2+b.offsetWidth/2;}b.classList.toggle('on',on);});}
+    window.addEventListener('scroll',mark,{passive:true});
+    $('yv').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;v=b.getAttribute('data-v');if(location.hash)history.replaceState(null,'',location.pathname);draw();window.scrollTo(0,0);};
+    $('ym').onclick=function(e){var b=e.target.closest('[data-m]');if(b)$(b.getAttribute('data-m')).scrollIntoView();};
+    $('yr').onclick=function(e){var b=e.target.closest('[data-day]');if(b)location.hash=b.getAttribute('data-day');};
+    opener=function(h){if(v!=='all'){v='all';draw();}var el=$(/^\d{4}$/.test(h)?'d'+h:'m'+h);if(el)el.scrollIntoView();};
+    draw();route();
+  });
+}
+
+if(PAGE==='year')year();else if(PAGE==='movie')movie();else if(PAGE==='music')music();else if(PAGE==='game')game();else home();
 })();
